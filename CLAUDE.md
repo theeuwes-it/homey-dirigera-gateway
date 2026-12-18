@@ -40,6 +40,7 @@ homey app version patch     # bump version + changelog (see Releasing)
 | `roller-blind` | `blinds` | windowcoverings_set, windowcoverings_closed, measure_battery, alarm_battery |
 | `motion-sensor` | `sensor`/`motionSensor`, `occupancySensor`, `lightSensor` | alarm_motion, measure_luminance, measure_battery |
 | `door-window-sensor` | `sensor`/`openCloseSensor` | alarm_contact, measure_battery |
+| `water-leak-sensor` | `waterSensor` (KLIPPBOK Matter, BADRING Zigbee) | alarm_water, measure_battery |
 
 Each driver dir has: `driver.js` (`onPairListDevices` filters the gateway device list and builds `{data:{id}, capabilities, name, store?}`), `device.js` (`onInit` → fetch device, `updateSettings`, `updateCapabilities`, register capability listeners), `driver.compose.json`, `driver.settings.compose.json`, `assets/images/`.
 
@@ -58,6 +59,7 @@ Patterns used in devices:
 - **Multi-endpoint devices share a `relationId`** and arrive as separate gateway devices with ids like `<relationId>_1`:
   - GRILLPLATS outlet: `outlet` endpoint + `electricalSensor` endpoint (energy data). Outlet writes go to the real endpoint id (`_realId`), not the relationId. Energy values also polled every 60s as a fallback.
   - MYGGSPRAY (Matter): `occupancySensor` (isDetected) + `lightSensor` (illuminance). `selectDirigeraDevice` prefers the occupancy endpoint and overlays illuminance. Matter illuminance is raw log-scale (`10000*log10(lux)+1`) and converted in `motion-sensor/device.js#toLux`, gated by the `matterIlluminance` store flag. Vallhorn (Zigbee) already reports lux.
+- **Water leak sensors**: KLIPPBOK (Matter, E2493, 2×AAA) and BADRING (Zigbee, E2202, 1×AAA) both report `deviceType: waterSensor` with `waterLeakDetected` / `batteryPercentage`. The driver declares 2×AAA; `device.js` switches BADRING to 1×AAA via `setEnergy` (`water-sensor.js#batteriesFor`).
 - Users reporting issues: ask them to enable debug logging in app settings – it logs every websocket update and the full device list – and/or share the device's advanced settings JSON.
 
 ## Adding a new device type

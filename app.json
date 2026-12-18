@@ -431,6 +431,72 @@
           "highlight": true
         }
       ]
+    },
+    {
+      "name": {
+        "en": "Water Leak Sensor",
+        "sv": "Vattenläckagesensor"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_water",
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "AAA",
+          "AAA"
+        ]
+      },
+      "connectivity": [
+        "lan"
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "images": {
+        "small": "/drivers/water-leak-sensor/assets/images/small.png",
+        "large": "/drivers/water-leak-sensor/assets/images/large.png"
+      },
+      "id": "water-leak-sensor",
+      "settings": [
+        {
+          "id": "capabilities",
+          "type": "textarea",
+          "label": {
+            "en": "Capabilities",
+            "sv": "Funktioner"
+          },
+          "value": "",
+          "hint": {
+            "en": "A list of this device's capabilities.",
+            "sv": "En lista över enhetens funktioner."
+          }
+        },
+        {
+          "id": "attributes",
+          "type": "textarea",
+          "label": {
+            "en": "Attributes",
+            "sv": "Attribut"
+          },
+          "value": "",
+          "hint": {
+            "en": "A list of this device's attributes.",
+            "sv": "En lista över enhetens attribut."
+          }
+        }
+      ]
     }
   ]
 }
