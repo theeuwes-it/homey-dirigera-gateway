@@ -65,5 +65,8 @@
   },
   "1.0.21": {
     "en": "Fixed adding devices not working on a new installation. Shows a clear error when the gateway can't be reached."
+  },
+  "1.0.22": {
+    "en": "Added KLIPPBOK support"
   }
 }
