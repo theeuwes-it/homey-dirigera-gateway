@@ -43,8 +43,9 @@ class Utils {
         const occupancy = matches.find((device) => (
             device.deviceType === 'occupancySensor' || device.deviceType === 'motionSensor'
         ));
+        const water = matches.find((device) => device.deviceType === 'waterSensor');
         const light = matches.find((device) => device.deviceType === 'lightSensor');
-        const primary = occupancy || matches[0];
+        const primary = occupancy || water || matches[0];
         if (!light || light === primary) {
             return primary;
         }

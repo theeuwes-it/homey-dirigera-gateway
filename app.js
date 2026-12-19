@@ -190,6 +190,10 @@ class IkeaDirigeraGatewayApp extends Homey.App {
     if (deviceType === 'occupancySensor' || deviceType === 'lightSensor') {
       driverId = 'motion-sensor';
     }
+    // BADRING (Zigbee) and KLIPPBOK (Matter) water leak sensors.
+    if (deviceType === 'waterSensor') {
+      driverId = 'water-leak-sensor';
+    }
     if (driverId != null) {
       return this.homey.drivers.getDriver(driverId);
     }

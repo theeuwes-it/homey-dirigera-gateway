@@ -48,3 +48,14 @@ test('parseDeviceList throws a readable error for an error response', () => {
   assert.throws(() => Utils.parseDeviceList(new Error('no response from gateway')), /no response from gateway/);
   assert.throws(() => Utils.parseDeviceList(undefined), /Could not get the device list/);
 });
+
+test('water sensor lookup by relationId prefers the waterSensor endpoint', () => {
+  const relationId = 'leak';
+  const devices = [
+    { id: `${relationId}_1`, relationId, deviceType: 'unknown', attributes: {} },
+    { id: `${relationId}_2`, relationId, deviceType: 'waterSensor', attributes: { waterLeakDetected: true } },
+  ];
+  const selected = Utils.selectDirigeraDevice(devices, relationId);
+  assert.equal(selected.id, `${relationId}_2`);
+  assert.equal(selected.attributes.waterLeakDetected, true);
+});
