@@ -237,7 +237,16 @@ class IkeaDirigeraGatewayApp extends Homey.App {
     });
   }
 
-  async startAuthenticationProcess(ipAddress) {
+  /**
+   * Only authenticates against the gateway configured on the settings page;
+   * callers can't supply a target address themselves.
+   */
+  async startAuthenticationProcess() {
+    this._authenticate = null; // drop any previous flow
+    const ipAddress = Utils.parseGatewayAddress(this.homey.settings.get('ipAddress'));
+    if (ipAddress === null) {
+      return {success: false, error: 'Invalid IP address. Please enter the local IPv4 address of your DIRIGERA Gateway, e.g. 192.168.1.10'};
+    }
     this._authenticate = new Dirigera.AuthenticateV2(ipAddress);
     const self = this;
     return new Promise((resolve) => {

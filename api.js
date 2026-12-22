@@ -7,8 +7,8 @@ module.exports = {
         return await homey.app.getDevices();
     },
 
-    async startAuthenticationProcess({homey, body}) {
-        return await homey.app.startAuthenticationProcess(body.ip_address);
+    async startAuthenticationProcess({homey}) {
+        return await homey.app.startAuthenticationProcess();
     },
 
     async getAccessToken({homey, body}) {
