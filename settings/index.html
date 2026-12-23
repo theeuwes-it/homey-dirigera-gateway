@@ -156,15 +156,16 @@
           showLoading();
           const ipAddress = ipAddressElement.value;
           Homey.set("ipAddress", ipAddress, function (err) {
-            if (err) return Homey.alert(err);
-          });
-          Homey.api("POST", "/", {"ip_address": ipAddress}, function (err, data) {
-            if (err || data.success === false) {
-              const error = (data.error) ? data.error : err
-              showAuthenticationError(error)
-            } else {
-              getAccessToken();
-            }
+            if (err) return showAuthenticationError(err);
+            // The app authenticates against the saved address, so wait for the save
+            Homey.api("POST", "/", {}, function (err, data) {
+              if (err || data.success === false) {
+                const error = (data && data.error) ? data.error : err
+                showAuthenticationError(error)
+              } else {
+                getAccessToken();
+              }
+            });
           });
         }
 
