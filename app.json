@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.theeuwes-it.ikea.dirigera",
-  "version": "1.0.23",
+  "version": "1.0.24",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -494,6 +494,69 @@
           "hint": {
             "en": "A list of this device's attributes.",
             "sv": "En lista över enhetens attribut."
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Thermostat"
+      },
+      "class": "thermostat",
+      "capabilities": [
+        "measure_temperature",
+        "target_temperature"
+      ],
+      "capabilitiesOptions": {
+        "measure_temperature": {
+          "decimals": 1
+        },
+        "target_temperature": {
+          "decimals": 1
+        }
+      },
+      "connectivity": [
+        "lan"
+      ],
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "images": {
+        "small": "/drivers/thermostat/assets/images/small.png",
+        "large": "/drivers/thermostat/assets/images/large.png"
+      },
+      "id": "thermostat",
+      "settings": [
+        {
+          "id": "capabilities",
+          "type": "textarea",
+          "label": {
+            "en": "Capabilities"
+          },
+          "value": "",
+          "hint": {
+            "en": "A list of this device's capabilities."
+          }
+        },
+        {
+          "id": "attributes",
+          "type": "textarea",
+          "label": {
+            "en": "Attributes"
+          },
+          "value": "",
+          "hint": {
+            "en": "A list of this device's attributes."
           }
         }
       ]
