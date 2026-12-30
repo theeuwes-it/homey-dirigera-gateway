@@ -6,5 +6,9 @@
   "water_leak_sensor": {
     "gateway_not_configured": "Konfigurera först din gateway under Inställningar → Appar → IKEA DIRIGERA Gateway.",
     "unavailable": "Enheten är tillfälligt otillgänglig."
+  },
+  "thermostat": {
+    "gateway_not_configured": "Konfigurera först din gateway under Inställningar → Appar → IKEA DIRIGERA Gateway.",
+    "unavailable": "Enheten är tillfälligt otillgänglig."
   }
 }

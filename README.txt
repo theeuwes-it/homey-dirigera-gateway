@@ -6,3 +6,5 @@ Illuminate and automate your life with ease!
 Add an ALPSTUGA air quality monitor connected to DIRIGERA to see CO₂, PM2.5, temperature and humidity in Homey, with Insights history and Flow support.
 
 Add a KLIPPBOK (or BADRING) water leak sensor connected to DIRIGERA to get a water alarm and battery level in Homey, so you can trigger Flows as soon as a leak is detected.
+
+Thermostats paired with DIRIGERA (including third-party Zigbee models) appear with measure and target temperature in Homey, with Flow support for changes and setpoint control.

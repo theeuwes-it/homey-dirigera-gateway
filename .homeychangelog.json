@@ -71,5 +71,8 @@
   },
   "1.0.23": {
     "en": "Added KLIPPBOK support"
+  },
+  "1.0.24": {
+    "en": "Added thermostat support for devices paired with DIRIGERA (e.g. IKEA LILJEBAGGE and third-party Zigbee thermostats)."
   }
 }

@@ -194,6 +194,10 @@ class IkeaDirigeraGatewayApp extends Homey.App {
     if (deviceType === 'waterSensor') {
       driverId = 'water-leak-sensor';
     }
+    // IKEA LILJEBAGGE and third-party Zigbee thermostats paired with DIRIGERA (e.g. Plugwise Lisa).
+    if (deviceType === 'thermostat') {
+      driverId = 'thermostat';
+    }
     if (driverId != null) {
       return this.homey.drivers.getDriver(driverId);
     }
